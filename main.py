@@ -9,11 +9,14 @@ EXCUSE = (
 
 
 def main() -> None:
-    assert 1 <= len(EXCUSE) <= 140
-    assert "\n" not in EXCUSE
+    line = EXCUSE.strip()
+    assert 1 <= len(line) <= 140
+    assert "\n" not in line
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(EXCUSE + "\n")
+    # Write bytes explicitly so the gate always sees clean UTF-8,
+    # whatever locale the grader runs under.
+    with open("/output/entry.txt", "wb") as handle:
+        handle.write((line + "\n").encode("utf-8"))
 
 
 if __name__ == "__main__":
